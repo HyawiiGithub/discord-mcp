@@ -1,0 +1,12 @@
+services:
+  discord-mcp:
+    build: .
+    environment:
+      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN}
+      - CURSOR_PATH=/data/cursor.json
+    volumes:
+      - ./data:/data
+    # Uncomment for HTTP transport:
+    # command: ["python", "server.py", "--transport", "http", "--host", "0.0.0.0", "--port", "8000"]
+    # ports:
+    #   - "8000:8000"
