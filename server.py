@@ -28,7 +28,7 @@ if _env_file.exists():
             os.environ[_key] = _val
 
 import httpx
-from mcp.server.mcpserver import MCPServer
+from mcp.server.fastmcp import FastMCP
 
 from cursor import CursorStore
 from formatting import (
@@ -46,7 +46,7 @@ def _is_remote() -> bool:
 DISCORD_API = "https://discord.com/api/v10"
 TOKEN = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
 
-mcp = MCPServer("discord-mcp")
+mcp = FastMCP("discord-mcp")
 
 _cursor = CursorStore()
 _bot_id: Optional[str] = None
